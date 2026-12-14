@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-093412-7946-LewisWonQuestion43UniformRookExpectation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "97de9d858102d5b074cebcf0fecbb00010e6b154142b32b896f7493d66357b72",
+      "source": {
+        "revision": "e76898ed6364c9308e54fd317e9bca96e281f89f",
+        "path": "README.md",
+        "sha256": "0e4e02a7dcbabaf821b1d270f32f1ab8db4bb0357b869827ce48fe37f0a91923",
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "Section 4.3, Question 4.3, third part, printed and PDF page 22. The grid and placement definitions are on page 3.",
+        "prior_credit": "Lewis and Won defined complete rook placements, asked for the unconditional mean, and worked out the examples for grids of size two and three. The candidate states a transfer matrix evaluation at every positive size."
+      },
+      "reading": {
+        "en": {
+          "statement": "Fix a positive integer $n$ and choose an $n\\times n$ crossword grid $G$ uniformly. Use states $0,1,2$ for no open white run, an open white run with no rook, and an open white run with one rook. The matrices for a black cell, an empty white cell and a white cell with a rook are respectively $B,U,R$, with rows and columns in state order $0,1,2$.\n\n$$\nB=\\begin{pmatrix}1&0&0\\\\0&0&0\\\\1&0&0\\end{pmatrix},\\qquad\nU=\\begin{pmatrix}0&1&0\\\\0&1&0\\\\0&0&1\\end{pmatrix},\\qquad\nR=\\begin{pmatrix}0&0&1\\\\0&0&1\\\\0&0&0\\end{pmatrix}.\n$$\n\nFor $u,v\\in\\{0,1,2\\}$ and column-state vectors $s,t\\in\\{0,1,2\\}^n$, define the following matrices. The factors in $P$ are multiplied from left to right in increasing column order.\n\n$$\nH(u,v)=B_{uv}B+U_{uv}U+R_{uv}R,\\qquad\nP(s,t)=H(s_1,t_1)\\cdots H(s_n,t_n),\\qquad\nT_n(s,t)=P(s,t)_{00}+P(s,t)_{02}.\n$$\n\nLet $|\\mathrm{RP}(G)|$ denote the number of complete rook placements on $G$. Show that its expectation is given by the following exact formula for every $n\\ge1$.\n\n$$\n\\mathbb E\\,|\\mathrm{RP}(G)|=\\frac{1}{2^{n^2}}\\sum_{t\\in\\{0,2\\}^n}(T_n^n)_{\\mathbf 0,t},\n\\qquad \\mathbf 0=(0,\\ldots,0).\n$$",
+          "title": "Expected number of complete rook placements on a uniform crossword grid (Lewis–Won, Question 4.3, third part)",
+          "value": "The formula computes the unconditional mean at every positive size using a finite set of local transitions."
+        },
+        "zh": {
+          "statement": "固定正整数 $n$，均匀抽取一个 $n\\times n$ 填字棋盘 $G$。令状态 $0,1,2$ 分别表示没有未闭合的白格段、当前白格段无车、当前白格段恰有一辆车。用 $B,U,R$ 分别表示黑格、无车白格和带车白格的转移矩阵，行列索引均按状态 $0,1,2$ 排列。\n\n$$\nB=\\begin{pmatrix}1&0&0\\\\0&0&0\\\\1&0&0\\end{pmatrix},\\qquad\nU=\\begin{pmatrix}0&1&0\\\\0&1&0\\\\0&0&1\\end{pmatrix},\\qquad\nR=\\begin{pmatrix}0&0&1\\\\0&0&1\\\\0&0&0\\end{pmatrix}.\n$$\n\n对 $u,v\\in\\{0,1,2\\}$ 与列状态向量 $s,t\\in\\{0,1,2\\}^n$，定义下列矩阵。$P$ 的因子从左到右按列索引递增的顺序相乘。\n\n$$\nH(u,v)=B_{uv}B+U_{uv}U+R_{uv}R,\\qquad\nP(s,t)=H(s_1,t_1)\\cdots H(s_n,t_n),\\qquad\nT_n(s,t)=P(s,t)_{00}+P(s,t)_{02}.\n$$\n\n设 $|\\mathrm{RP}(G)|$ 为 $G$ 的完整车摆放数。证明对每个 $n\\ge1$，其期望均由下列精确公式给出。\n\n$$\n\\mathbb E\\,|\\mathrm{RP}(G)|=\\frac{1}{2^{n^2}}\\sum_{t\\in\\{0,2\\}^n}(T_n^n)_{\\mathbf 0,t},\n\\qquad \\mathbf 0=(0,\\ldots,0).\n$$",
+          "title": "均匀随机填字棋盘的完整车摆放数期望（Lewis–Won 问题 4.3 第三问）",
+          "value": "该公式用有限个局部转移求出每个正整数尺寸下的无条件期望。"
+        }
+      }
+    }
+  }
 }
