@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "97de9d858102d5b074cebcf0fecbb00010e6b154142b32b896f7493d66357b72",
-      "source": {
-        "revision": "e76898ed6364c9308e54fd317e9bca96e281f89f",
-        "path": "README.md",
-        "sha256": "0e4e02a7dcbabaf821b1d270f32f1ab8db4bb0357b869827ce48fe37f0a91923",
-        "authors": [
-          "Joel Brewster Lewis",
-          "Robert Won"
-        ],
-        "locator": "Section 4.3, Question 4.3, third part, printed and PDF page 22. The grid and placement definitions are on page 3.",
-        "prior_credit": "Lewis and Won defined complete rook placements, asked for the unconditional mean, and worked out the examples for grids of size two and three. The candidate states a transfer matrix evaluation at every positive size."
-      },
       "reading": {
         "en": {
           "statement": "Fix a positive integer $n$ and choose an $n\\times n$ crossword grid $G$ uniformly. Use states $0,1,2$ for no open white run, an open white run with no rook, and an open white run with one rook. The matrices for a black cell, an empty white cell and a white cell with a rook are respectively $B,U,R$, with rows and columns in state order $0,1,2$.\n\n$$\nB=\\begin{pmatrix}1&0&0\\\\0&0&0\\\\1&0&0\\end{pmatrix},\\qquad\nU=\\begin{pmatrix}0&1&0\\\\0&1&0\\\\0&0&1\\end{pmatrix},\\qquad\nR=\\begin{pmatrix}0&0&1\\\\0&0&1\\\\0&0&0\\end{pmatrix}.\n$$\n\nFor $u,v\\in\\{0,1,2\\}$ and column-state vectors $s,t\\in\\{0,1,2\\}^n$, define the following matrices. The factors in $P$ are multiplied from left to right in increasing column order.\n\n$$\nH(u,v)=B_{uv}B+U_{uv}U+R_{uv}R,\\qquad\nP(s,t)=H(s_1,t_1)\\cdots H(s_n,t_n),\\qquad\nT_n(s,t)=P(s,t)_{00}+P(s,t)_{02}.\n$$\n\nLet $|\\mathrm{RP}(G)|$ denote the number of complete rook placements on $G$. Show that its expectation is given by the following exact formula for every $n\\ge1$.\n\n$$\n\\mathbb E\\,|\\mathrm{RP}(G)|=\\frac{1}{2^{n^2}}\\sum_{t\\in\\{0,2\\}^n}(T_n^n)_{\\mathbf 0,t},\n\\qquad \\mathbf 0=(0,\\ldots,0).\n$$",
@@ -36,7 +23,44 @@
           "title": "均匀随机填字棋盘的完整车摆放数期望（Lewis–Won 问题 4.3 第三问）",
           "value": "该公式用有限个局部转移求出每个正整数尺寸下的无条件期望。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "全黑棋盘给出一个空摆放，无解棋盘贡献零。横向和竖直边缘都要求末端开放的白格段已有一车，单格棋盘也服从此约定。正尺寸条件排除零阶。",
+        "correspondence": {
+          "conclusion": "每个正尺寸下，全部棋盘的完整摆放数的有理平均值，等于按显式三态转移矩阵求得的验收总数除以二的 n 平方次方。",
+          "correspondence": "棋盘和一个完整摆放确定唯一的三标签数组，分别标识黑格、无车白格和带车白格。行列同时验收的数组也唯一恢复该二元组，两个计数分子因而相等。",
+          "definitions": "白格子集的补集给出黑格。同一行或列中两端点间的闭区间全白，刻画同一个极大连续白段。车位子集要在每个这样的横段和纵段分别放一辆车。",
+          "hypotheses": "任取正整数 n，格坐标是两个长度为 n 的有限索引的积。所有黑白赋值等概率，覆盖论文全棋盘样例所用的样本空间。",
+          "reviewer": "site-review-5OASA6Y-T2cDHx4Lh3i4-f6SZYEaeRKz6hc281zi2S0",
+          "scope": "评审针对第三问一般尺寸的无条件平均数。原问前两句涉及存在完整摆放的比例及其渐近行为，第 23 页另问按黑格数或密度取条件的情形。",
+          "source_statement": "核对 arXiv:2609.03081v1 第 4.3 节 Question 4.3 的末句和该问开头的正整数假设。印刷页和 PDF 页均为第 22 页。完整摆放定义见第 3 页。https://arxiv.org/pdf/2609.03081v1#page=22"
+        },
+        "dependencies": "题源与几何定义取自固定 PDF。一般求值由原候选和修订稿中逐字相同的本地书面推导支持，依赖有限幂集、有限状态路径与矩阵乘法。冻结目标采用 Mathlib 中的有限枚举、矩阵和有理数。",
+        "domains": "棋盘和车位为有限格子集，扫描状态为三个元素，列状态为长度与棋盘边长相同的状态向量。矩阵条目及计数属自然数，平均值属有理数。",
+        "evidence": {
+          "audit_sha256": "ae6bb1edd7b58feefd8675bf03cd9ad0b9e19e20d88680253c6eb5e9e48e2671",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a59301afcef2b8879d51c6973d904abecd9844c646459b1b2fd397ea2e6ccc85"
+        },
+        "nonvacuity": "任意正尺寸都实际存在全黑与全白棋盘，样本数为正。独立小尺寸计数给出二阶均值十三除以十六和三阶均值二百六十六除以五百一十二，与论文的全棋盘样例相符。",
+        "preparer": "site-publication-e76898ed6364c9308e54fd317e9bca96e281f89f",
+        "reviewer": "site-review-5OASA6Y-T2cDHx4Lh3i4-f6SZYEaeRKz6hc281zi2S0",
+        "source_sha256": "0e4e02a7dcbabaf821b1d270f32f1ab8db4bb0357b869827ce48fe37f0a91923",
+        "target_digest": "97de9d858102d5b074cebcf0fecbb00010e6b154142b32b896f7493d66357b72"
+      },
+      "source": {
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "Section 4.3, Question 4.3, third part, printed and PDF page 22. The grid and placement definitions are on page 3.",
+        "path": "README.md",
+        "prior_credit": "Lewis and Won defined complete rook placements, asked for the unconditional mean, and worked out the examples for grids of size two and three. The candidate states a transfer matrix evaluation at every positive size.",
+        "revision": "e76898ed6364c9308e54fd317e9bca96e281f89f",
+        "sha256": "0e4e02a7dcbabaf821b1d270f32f1ab8db4bb0357b869827ce48fe37f0a91923"
+      },
+      "state": "ready",
+      "target_digest": "97de9d858102d5b074cebcf0fecbb00010e6b154142b32b896f7493d66357b72"
     }
   }
 }
